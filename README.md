@@ -10,8 +10,16 @@ Prérequis : Python 3.12, [uv](https://docs.astral.sh/uv/) et PostgreSQL.
 
 ```bash
 uv sync
-cp .env.example .env   # puis renseigner DATABASE_URL
+cp .env.example .env
 ```
+
+Créer une base PostgreSQL `futurisys`, puis renseigner `DATABASE_URL` dans `.env` :
+
+```
+DATABASE_URL=postgresql+pg8000://UTILISATEUR:MOT_DE_PASSE@localhost:5432/futurisys
+```
+
+Le fichier `.env` n'est jamais versionné.
 
 Sans uv, dans un environnement virtuel : `pip install -r requirements.txt` puis `pip install --no-deps -e .`
 
