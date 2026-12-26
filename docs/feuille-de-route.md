@@ -7,7 +7,7 @@ bâtiments) ou du projet 4 (classification). Un déploiement local de l'API est 
 | Étape | Attendu | État |
 |---|---|---|
 | 1. Git | Structure, commits clairs, branches, tags, README | Socle posé |
-| 2. CI/CD | Tests à chaque push, validation avant fusion, environnements, secrets, déploiement ; moins de 10 min | Tests automatisés ; reste le déploiement et la validation avant fusion |
+| 2. CI/CD | Tests à chaque push, validation avant fusion, environnements, secrets, déploiement ; moins de 10 min | Tests automatisés ; reste le déploiement et la protection de `main` (dépôt public ou GitHub Pro requis) |
 | 3. API | FastAPI, Pydantic, endpoints documentés et testés | `/health` seul ; attend le modèle |
 | 4. PostgreSQL | `create_db.py`, dataset inséré, inputs et outputs enregistrés, schéma UML | Connexion prête ; attend le dataset |
 | 5. Tests | Unitaires et fonctionnels, cas limites, performances du modèle, couverture | Outillage prêt |
