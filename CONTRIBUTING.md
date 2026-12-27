@@ -1,7 +1,7 @@
 # Conventions
 
 ## Branches
-- `main` : version stable, taguée (`v0.1.0`, `v1.0.0`…).
+- `main` : version stable, taguée (`v1.0.1`…) et protégée. Elle avance jusqu'à `develop` une fois la CI verte.
 - `develop` : intégration.
 - `feature/<sujet>`, `fix/<sujet>`, `docs/<sujet>`, `ci/<sujet>` : créées depuis `develop`, fusionnées par pull request une fois la CI verte.
 
