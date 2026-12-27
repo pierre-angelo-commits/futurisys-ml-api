@@ -23,7 +23,7 @@ jobs:
       packages: write
     env:
       API_KEY: ${{ secrets.API_KEY }}
-      IMAGE: ghcr.io/${{ github.repository }}
+      IMAGE: ghcr.io/${{ github.repository }}/api
     steps:
       - uses: actions/checkout@v7
 
