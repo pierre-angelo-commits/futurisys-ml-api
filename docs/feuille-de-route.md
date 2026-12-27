@@ -1,6 +1,6 @@
 # Feuille de route
 
-Correspondance entre l'énoncé OpenClassrooms et ce dépôt.
+Correspondance entre l'énoncé OpenClassrooms et ce dépôt. Les six étapes sont réalisées, version actuelle : `v1.0.1`.
 
 | Étape | Attendu | Où |
 |---|---|---|
@@ -13,8 +13,9 @@ Correspondance entre l'énoncé OpenClassrooms et ce dépôt.
 
 ## Validation avant fusion
 
-La branche `main` est protégée : un commit n'y entre que si les tests ont réussi.
+La branche `main` est protégée : un commit n'y entre que si les tests ont réussi. Le travail passe par une branche dédiée et une pull request vers `develop`.
 
 ## Reste à faire
 
 - Support de présentation pour Aurélien.
+- Relecture avec la fiche d'autoévaluation OpenClassrooms.

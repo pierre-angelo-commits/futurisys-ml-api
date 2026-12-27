@@ -95,6 +95,10 @@ docker compose up --build
 | Push sur `main` | Idem, puis démarrage de l'image Docker et vraie prédiction |
 | Tag `v*` | Idem, puis publication de l'image sur GitHub Container Registry |
 
+La branche `main` est protégée : un commit n'y entre que si les tests ont réussi, et son historique ne peut pas être réécrit.
+
+L'image est publiée sous `ghcr.io/pierre-angelo-commits/futurisys-ml-api/api`. Elle est privée : sans accès, la construire avec `docker compose up --build`.
+
 | Environnement | Où | Secrets |
 |---|---|---|
 | `dev` | Poste local | Fichier `.env`, jamais versionné |
@@ -109,6 +113,16 @@ docker compose up --build
 - L'API n'écoute que sur la machine locale. Une exposition sur Internet demanderait HTTPS et une limite de débit.
 
 Pour changer la clé d'API, modifier `API_KEY` dans `.env` et redémarrer l'API. Pour changer le mot de passe du compte `futurisys_api`, modifier `DATABASE_URL`, relancer `create_db.py`, puis redémarrer l'API.
+
+## Versions
+
+| Version | Contenu |
+|---|---|
+| `v1.0.1` | Image Docker publiée sous son propre nom |
+| `v1.0.0` | Modèle d'attrition, API de prédiction, PostgreSQL, tests, déploiement et documentation |
+| `v0.1.0` | Socle technique : structure, CI et route `/health` |
+
+La version du modèle est indépendante : elle figure dans `models/model.json` et dans chaque prédiction.
 
 ## Structure
 
