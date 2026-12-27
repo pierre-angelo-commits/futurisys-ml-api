@@ -1,3 +1,6 @@
 # Données
 
-Déposer ici le dataset du projet 3 ou 4. Le contenu de ce dossier est ignoré par Git (sauf ce fichier).
+- `raw/` : les trois extraits RH du projet TechNova (SIRH, évaluations, sondage), 1 470 employés.
+- `exemples/echanges_modele.csv` : entrées et sorties réelles du modèle, exportées de PostgreSQL.
+
+Tout autre fichier déposé ici est ignoré par Git.
