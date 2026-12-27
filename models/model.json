@@ -1,0 +1,17 @@
+{
+  "nom": "attrition-technova",
+  "version": "1.0.0",
+  "algorithme": "Régression logistique équilibrée (C=0.01)",
+  "seuil": 0.5,
+  "entraine_le": "2026-12-27",
+  "scikit_learn": "1.9.1",
+  "lignes_entrainement": 1176,
+  "lignes_test": 294,
+  "metriques_test": {
+    "accuracy": 0.7993,
+    "precision": 0.4268,
+    "rappel": 0.7447,
+    "f1": 0.5426,
+    "pr_auc": 0.5639
+  }
+}
