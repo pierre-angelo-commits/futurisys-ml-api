@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!pyproject.toml
+!README.md
+!src
+!scripts/create_db.py
+!data/raw
+!models
+**/__pycache__

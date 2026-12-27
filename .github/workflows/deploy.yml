@@ -1,0 +1,60 @@
+name: Déploiement
+
+# main : tests, puis essai de l'image complète. Tag v* : publication de l'image en plus.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    permissions:
+      contents: read
+      packages: write
+    env:
+      API_KEY: ${{ secrets.API_KEY }}
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Générer les mots de passe de la base jetable
+        run: |
+          for name in POSTGRES_PASSWORD API_DB_PASSWORD; do
+            value=$(openssl rand -hex 16)
+            echo "::add-mask::$value"
+            echo "$name=$value" >> "$GITHUB_ENV"
+          done
+
+      - name: Démarrer l'API et PostgreSQL
+        run: docker compose up --build --detach
+
+      - name: Vérifier une vraie prédiction
+        run: |
+          curl --silent --show-error --fail --retry 30 --retry-delay 2 --retry-all-errors \
+            http://localhost:8000/health | tee health.json
+          grep --quiet '"status":"ok","environment":"prod"' health.json
+          curl --silent --show-error --fail --request POST --header "X-API-Key: $API_KEY" \
+            http://localhost:8000/employees/1/predictions | grep '"risque_depart":true'
+
+      - name: Afficher les journaux en cas d'échec
+        if: failure()
+        run: docker compose logs
+
+      - name: Publier l'image
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io --username "${{ github.actor }}" --password-stdin
+          docker tag futurisys-ml-api "$IMAGE:$GITHUB_REF_NAME"
+          docker push "$IMAGE:$GITHUB_REF_NAME"
