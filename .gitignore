@@ -6,11 +6,15 @@
 # Énoncé OpenClassrooms (non redistribué)
 context_project/
 
-# Données et modèles : déposés à la main, jamais versionnés par défaut
+# Données et modèles : seuls les fichiers de référence sont versionnés
 data/*
 !data/README.md
+!data/raw/
+!data/exemples/
 models/*
 !models/README.md
+!models/model.joblib
+!models/model.json
 
 # Python
 .venv/

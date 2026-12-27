@@ -2,7 +2,9 @@ name: CI
 
 on:
   push:
+    branches-ignore: [main] # main est testée par le workflow de déploiement
   pull_request:
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -17,15 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      ENVIRONMENT: test
       # Base jetable, détruite avec le job : ce n'est pas un secret.
-      DATABASE_URL: postgresql+pg8000://postgres:postgres@localhost:5432/futurisys_test
+      ADMIN_DATABASE_URL: postgresql+pg8000://postgres:postgres@localhost:5432/futurisys
     services:
       postgres:
         image: postgres:17
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: futurisys_test
         ports: ["5432:5432"]
         options: >-
           --health-cmd pg_isready
@@ -38,13 +38,16 @@ jobs:
         with:
           python-version-file: .python-version
           cache: pip
-      - run: pip install -r requirements.txt
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
       - run: pip install --no-deps -e .
       - run: ruff check .
       - run: ruff format --check .
-      - run: pytest --cov-report=xml
+      - run: pytest --cov-report=xml --cov-report=html --cov-fail-under=90
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: coverage
-          path: coverage.xml
+          path: |
+            coverage.xml
+            htmlcov
