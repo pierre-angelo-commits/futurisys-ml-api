@@ -11,7 +11,10 @@ Correspondance entre l'énoncé OpenClassrooms et ce dépôt.
 | 5. Tests | Unitaires, fonctionnels, cas limites, performances, couverture | [`tests/`](../tests), artefact `coverage` de la CI |
 | 6. Documentation | API, modèle, performances, maintenance | [`docs/`](.) |
 
+## Validation avant fusion
+
+La branche `main` est protégée : un commit n'y entre que si les tests ont réussi.
+
 ## Reste à faire
 
 - Support de présentation pour Aurélien.
-- Protection de `main` : GitHub la réserve aux dépôts publics ou à GitHub Pro. En attendant, la validation avant fusion repose sur la convention de pull request.
