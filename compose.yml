@@ -1,0 +1,39 @@
+# API et PostgreSQL en configuration « prod ». Variables obligatoires :
+# POSTGRES_PASSWORD, API_DB_PASSWORD (sans caractère spécial) et API_KEY.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "postgres"]
+      interval: 3s
+      retries: 20
+
+  # Crée la base puis s'arrête. Seul conteneur à connaître le compte administrateur.
+  init:
+    image: futurisys-ml-api
+    build: .
+    command: python scripts/create_db.py
+    environment:
+      ENVIRONMENT: prod
+      API_KEY: ${API_KEY:?}
+      DATABASE_URL: &database_url postgresql+pg8000://futurisys_api:${API_DB_PASSWORD:?}@db:5432/futurisys
+      ADMIN_DATABASE_URL: postgresql+pg8000://postgres:${POSTGRES_PASSWORD:?}@db:5432/futurisys
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    image: futurisys-ml-api
+    environment:
+      ENVIRONMENT: prod
+      API_KEY: ${API_KEY:?}
+      DATABASE_URL: *database_url
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      init: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+volumes:
+  db:
